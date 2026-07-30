@@ -2,13 +2,23 @@ import tkinter as tk
 from tkinter import font
 import QR_gen
 import get_localhost
+import sys
+import os
+
+def resource_path(relative_path):
+    """ Get absolute path to resource, works for dev and for PyInstaller """
+    try:
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
 
 root = tk.Tk()
 
 root.geometry("500x650")
 root.title("Local QR")
 root.configure(bg="black")
-root.iconphoto(False, tk.PhotoImage(file="icon.png"))
+root.iconbitmap(resource_path("icon.ico"))
 
 
 label = tk.Label(root, text="QR code to your localhost:")
